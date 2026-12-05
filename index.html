@@ -1,12 +1,22 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a35"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>NEXORA NEWS — SHIMUL</title></head>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a35"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>NEXORA NEWS — SHIMUL</title>
+<style>
+.hero-headlines{display:flex;align-items:center;gap:12px;margin-top:18px;max-width:760px;min-width:0;border:1px solid #ffffff35;background:#071d1b55;border-radius:10px;overflow:hidden}
+.hero-headlines-label{flex:0 0 auto;background:#d4a62a;color:#172d2a;padding:9px 12px;font-size:11px;font-weight:900;white-space:nowrap}
+.hero-headlines-window{overflow:hidden;min-width:0;flex:1}
+.hero-headlines-track{display:flex;gap:38px;width:max-content;white-space:nowrap;animation:heroheadlines 48s linear infinite;padding-left:100%}
+.hero-headlines-track span{font-size:14px;font-weight:700;color:#f7f1dc}
+.hero-headlines:hover .hero-headlines-track{animation-play-state:paused}
+@keyframes heroheadlines{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(max-width:580px){.hero-headlines{gap:0;margin-top:15px}.hero-headlines-label{font-size:9px;padding:9px 8px}.hero-headlines-track span{font-size:12px}}
+</style></head>
 <body>
 <header><div class="brand"><span class="mark">N</span><div><b>NEXORA NEWS</b><small>SHIMUL EDITION · KNOW MORE</small></div></div><button id="notifyBtn" type="button">🔔 নোটিফিকেশন চালু</button><button id="theme">☼</button></header>
 <div class="ticker"><span class="ticker-label">BREAKING</span><div class="ticker-window"><div id="tickerTrack" class="ticker-track"><span>NEXORA NEWS — সর্বশেষ খবর পেতে নোটিফিকেশন চালু করুন</span></div></div></div>
-<section class="hero"><div><span class="kicker">SCHOLARSHIP · SCIENCE · WORLD</span><h1>তোমার পরবর্তী সুযোগ<br><em>শুরু হোক এখান থেকেই</em></h1><p>স্কলারশিপ, বিদেশে পড়াশোনা, Biotechnology ও বিশ্বের খবর।</p></div><div class="orbit">NX<br><small>360°</small></div></section>
+<section class="hero"><div><span class="kicker">SCHOLARSHIP · SCIENCE · WORLD</span><h1>তোমার পরবর্তী সুযোগ<br><em>শুরু হোক এখান থেকেই</em></h1><div class="hero-headlines"><span class="hero-headlines-label">সব খবরের শিরোনাম</span><div class="hero-headlines-window"><div id="heroHeadlinesTrack" class="hero-headlines-track"><span>খবরের শিরোনাম লোড হচ্ছে…</span></div></div></div></div><div class="orbit">NX<br><small>360°</small></div></section>
 <main><div class="search"><input id="q" placeholder="খবর খুঁজুন…"><button id="go">Search</button></div>
 <nav id="tabs"><button class="sel" data-cat="all">সব খবর</button><button data-cat="Scholarship">Scholarship</button><button data-cat="Study Abroad">Study Abroad</button><button data-cat="Biotechnology">Biotechnology</button><button data-cat="Discoveries">Discoveries</button><button data-cat="Education">Education</button><button data-cat="Jobs">Jobs</button><button data-cat="World">World</button><button data-cat="Bangladesh">বাংলাদেশ</button></nav>
 <div class="heading"><div><small>FRESH FROM THE WORLD</small><h2 id="heading">সর্বশেষ খবর</h2></div><button id="refresh">↻ আবার লোড</button></div><p id="status">খবর লোড হচ্ছে…</p><section id="list" class="grid"></section>
 <div class="heading savedhead"><div><small>YOUR SAVED STORIES</small><h2>সেভ করা খবর</h2></div></div><section id="saved" class="grid"></section></main>
 <footer><b>NEXORA NEWS</b><span>Curiosity has no limits · SHIMUL</span></footer>
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script src="app.js"></script></body></html>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script src="app.js"></script><script src="headlines.js"></script></body></html>
