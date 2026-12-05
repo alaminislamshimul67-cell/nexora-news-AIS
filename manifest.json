@@ -2,7 +2,6 @@
   "name": "NEXORA NEWS — SHIMUL",
   "short_name": "NEXORA",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#101a35",
   "theme_color": "#101a35",

@@ -1,34 +1,12 @@
-const $=s=>document.querySelector(s);
-let newsItems=[],activeCategory="all";
-let bookmarks=JSON.parse(localStorage.getItem("nexora_bookmarks")||"[]");
-const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function loadNews(){
-  $("#status").textContent="সর্বশেষ খবর লোড হচ্ছে…";
-  try{
-    const response=await fetch("./news.json?updated="+Date.now(),{cache:"no-store"});
-    if(!response.ok) throw new Error("news.json unavailable");
-    const data=await response.json();
-    if(!Array.isArray(data)) throw new Error("Invalid news data");
-    newsItems=data;
-    render();
-    $("#status").textContent=newsItems.length?`${newsItems.length}টি খবর · RSS feed · GitHub Actions দ্বারা আপডেট হয়`:"খবরের তালিকা এখনো খালি। GitHub-এর Actions ট্যাব থেকে Update NEXORA news চালাও।";
-  }catch(error){
-    newsItems=[];render();
-    $("#status").textContent="খবর লোড হয়নি। GitHub Actions-এ Update NEXORA news workflow সফল হয়েছে কি না দেখো।";
-  }
-}
-function card(item){
-  const saved=bookmarks.some(x=>x.link===item.link);
-  return `<article class="news-card"><span class="tag">${esc(item.category||"News")}</span><h3>${esc(item.title||"News")}</h3><div class="meta">${esc(item.source||"News source")} · ${esc((item.date||"").slice(0,16))}</div><p class="description">${esc(item.description||"সম্পূর্ণ খবরটি পড়তে মূল প্রতিবেদনে যাও।")}</p><div class="actions"><a href="${esc(item.link||"#")}" target="_blank" rel="noopener noreferrer">মূল খবর পড়ুন ↗</a><button data-bookmark="${encodeURIComponent(item.link||"")}">${saved?"★ Saved":"☆ Save"}</button></div></article>`;
-}
-function render(){
-  const term=$("#searchInput").value.trim().toLowerCase();
-  const filtered=newsItems.filter(item=>(activeCategory==="all"||item.category===activeCategory)&&(`${item.title} ${item.description||""} ${item.category||""}`).toLowerCase().includes(term));
-  $("#newsGrid").innerHTML=filtered.length?filtered.map(card).join(""):'<div class="empty">এই বিভাগে এখন কোনো খবর নেই। Refresh করো অথবা অন্য বিভাগ দেখো।</div>';
-  $("#savedGrid").innerHTML=bookmarks.length?bookmarks.map(card).join(""):'<div class="empty">এখনো কোনো খবর সেভ করা হয়নি।</div>';
-}
-$("#categoryTabs").addEventListener("click",event=>{const button=event.target.closest("[data-category]");if(!button)return;activeCategory=button.dataset.category;document.querySelectorAll("#categoryTabs button").forEach(x=>x.classList.toggle("active",x===button));$("#sectionTitle").textContent=button.textContent;render();});
-$("#searchInput").addEventListener("input",render);$("#searchBtn").addEventListener("click",render);$("#refreshBtn").addEventListener("click",loadNews);
-document.body.addEventListener("click",event=>{const button=event.target.closest("[data-bookmark]");if(!button)return;const link=decodeURIComponent(button.dataset.bookmark);const item=newsItems.find(x=>x.link===link);if(!item)return;bookmarks=bookmarks.some(x=>x.link===link)?bookmarks.filter(x=>x.link!==link):[item,...bookmarks];localStorage.setItem("nexora_bookmarks",JSON.stringify(bookmarks));render();});
-$("#themeBtn").addEventListener("click",()=>document.body.classList.toggle("dark"));
-loadNews();
+const $=s=>document.querySelector(s);let stories=[],cat="all",saved=JSON.parse(localStorage.getItem("nexora_saved_v2")||"[]");
+const ONESIGNAL_APP_ID="PASTE_ONESIGNAL_APP_ID_HERE";
+const fallbackFeeds=[["Scholarship","https://news.google.com/rss/search?q=fully+funded+scholarships+international+students&hl=en-US&gl=US&ceid=US:en"],["Study Abroad","https://news.google.com/rss/search?q=study+abroad+international+students+university&hl=en-US&gl=US&ceid=US:en"],["Biotechnology","https://news.google.com/rss/search?q=biotechnology+genetic+engineering+research&hl=en-US&gl=US&ceid=US:en"],["Discoveries","https://news.google.com/rss/search?q=science+discoveries+biology+medicine&hl=en-US&gl=US&ceid=US:en"],["Education","https://news.google.com/rss/search?q=university+education+admission+research&hl=en-US&gl=US&ceid=US:en"],["Jobs","https://news.google.com/rss/search?q=biotechnology+research+internship+jobs&hl=en-US&gl=US&ceid=US:en"],["World","https://news.google.com/rss/search?q=world+news&hl=en-US&gl=US&ceid=US:en"],["Bangladesh","https://news.google.com/rss/search?q=Bangladesh+education+science&hl=en-US&gl=BD&ceid=BD:en"]];
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function load(){ $("#status").textContent="সর্বশেষ খবর আনা হচ্ছে…";try{let r=await fetch("./news.json?ts="+Date.now(),{cache:"no-store"});if(r.ok){let j=await r.json();if(Array.isArray(j)&&j.length)stories=j;}}catch(e){}if(!stories.length)await fallback();render();updateTicker();$("#status").textContent=stories.length?`${stories.length}টি খবর · সর্বশেষ আপডেট`:"এখনো খবর পাওয়া যায়নি। একটু পরে Refresh দিন।";}
+async function fallback(){let out=[];for(let [category,url] of fallbackFeeds){try{let api="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(url);let r=await fetch(api);let j=await r.json();(j.items||[]).slice(0,6).forEach(x=>out.push({category,title:x.title,link:x.link,date:x.pubDate,source:x.author||"News source",description:(x.description||"").replace(/<[^>]*>/g,"").slice(0,180)}));}catch(e){}}stories=out;}
+function updateTicker(){let titles=stories.slice(0,18).map(x=>`<span>◆ ${esc(x.title)}</span>`);if(!titles.length)titles=["<span>NEXORA NEWS — নতুন খবরের জন্য নোটিফিকেশন চালু করুন</span>"];$("#tickerTrack").innerHTML=titles.concat(titles).join("");}
+function makeCard(x){return `<article class="card"><span class="tag">${esc(x.category||"News")}</span><h3>${esc(x.title||"Untitled news")}</h3><div class="meta">${esc(x.source||"News source")} · ${esc((x.date||"").slice(0,10))}</div><p class="desc">${esc(x.description||"মূল প্রতিবেদনটি পড়তে লিংকে যান।")}</p><div class="actions"><a href="${esc(x.link||"#")}" target="_blank" rel="noopener">Read full story ↗</a><button data-save="${encodeURIComponent(x.link||"")}">${saved.some(s=>s.link===x.link)?"★ Saved":"☆ Save"}</button></div></article>`}
+function render(){let term=$("#q").value.toLowerCase();let filtered=stories.filter(x=>(cat==="all"||x.category===cat)&&(`${x.title} ${x.description||""} ${x.category}`).toLowerCase().includes(term));$("#list").innerHTML=filtered.length?filtered.map(makeCard).join(""):'<div class="empty">এই বিভাগে এখন কোনো খবর নেই। অন্য বিভাগ দেখুন বা Refresh দিন।</div>';$("#saved").innerHTML=saved.length?saved.map(makeCard).join(""):'<div class="empty">এখনো কোনো খবর সেভ করা হয়নি।</div>';}
+$("#tabs").onclick=e=>{let b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("sel",x===b));$("#heading").textContent=b.textContent;render()};$("#q").oninput=render;$("#go").onclick=render;$("#refresh").onclick=async()=>{stories=[];await load()};document.body.addEventListener("click",e=>{let b=e.target.closest("[data-save]");if(!b)return;let link=decodeURIComponent(b.dataset.save),x=stories.find(s=>s.link===link);if(!x)return;saved=saved.some(s=>s.link===link)?saved.filter(s=>s.link!==link):[x,...saved];localStorage.setItem("nexora_saved_v2",JSON.stringify(saved));render()});$("#theme").onclick=()=>document.body.classList.toggle("dark");
+async function setupPush(){const btn=$("#notifyBtn");if(!btn)return;if(ONESIGNAL_APP_ID==="PASTE_ONESIGNAL_APP_ID_HERE"){btn.textContent="🔔 নোটিফিকেশন সেটআপ বাকি";btn.title="OneSignal App ID বসানোর পর চালু হবে";return;}try{await OneSignal.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:"./OneSignalSDKWorker.js",serviceWorkerParam:{scope:"./"}});btn.textContent=OneSignal.User.PushSubscription.optedIn?"🔔 চালু আছে":"🔔 নোটিফিকেশন চালু";btn.onclick=async()=>{try{await OneSignal.Notifications.requestPermission();await OneSignal.User.PushSubscription.optIn();btn.textContent="🔔 চালু আছে";alert("নোটিফিকেশন চালু হয়েছে।");}catch(e){alert("নোটিফিকেশন চালু করা যায়নি: "+e.message);}};}catch(e){console.error("OneSignal setup:",e);btn.textContent="🔔 সেটআপ হয়নি";}}
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));load();window.OneSignalDeferred=window.OneSignalDeferred||[];window.OneSignalDeferred.push(async function(OneSignal){await setupPush();});
