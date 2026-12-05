@@ -1,14 +1,13 @@
-NEXORA NEWS — SHIMUL
+NEXORA NEWS — SHIMUL V2
 
-এই ZIP-এ থাকা ফাইলগুলো GitHub Pages-এ প্রকাশযোগ্য একটি PWA news reader।
+IMPORTANT: This is a complete source package, not an already deployed website.
+To publish: extract every ZIP file into the ROOT of your GitHub repository (not inside a subfolder). Commit the files.
 
-ফিচার:
-- Scholarship, Study Abroad, Biotechnology, Discoveries, Education, Jobs, World, Bangladesh বিভাগ
-- Google News RSS ফলাফল rss2json দিয়ে আনা হয়
-- Search, bookmarks, dark mode, responsive layout, PWA manifest ও service worker
+Then:
+1. GitHub repository > Actions > enable workflows if prompted.
+2. Open Actions > Update NEXORA news > Run workflow > Run workflow.
+3. Wait for it to finish. It fetches Google News RSS and writes news.json.
+4. GitHub Pages must deploy from the repository root/main branch (or your existing Pages workflow).
 
-গুরুত্বপূর্ণ সীমাবদ্ধতা:
-- খবরের ফিড ইন্টারনেট-নির্ভর; rss2json/Google News RSS বন্ধ বা সীমাবদ্ধ হলে খবর নাও আসতে পারে।
-- Scholarship-এর deadline/eligibility স্বয়ংক্রিয়ভাবে যাচাই করা হয় না; আবেদন করার আগে official source দেখুন।
-- এই ZIP-এ app-closed push notification বা AI Bangla summary backend নেই।
-- GitHub Pages-এ deploy করার জন্য ZIP extract করে repository-র root-এ ফাইলগুলো রাখতে হবে; ZIP ফাইলটিকে সরাসরি Pages source হিসেবে চালানো যায় না।
+The scheduled GitHub Action refreshes news every 30 minutes. It needs GitHub Actions enabled and repository contents write permission.
+This package does NOT include push notifications while the app is closed, nor AI-generated Bangla summaries. Scholarship details/deadlines must be checked on official provider websites.

@@ -1,23 +1,10 @@
 <!doctype html>
-<html lang="bn">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101a35"><meta name="description" content="NEXORA NEWS — Scholarships, study abroad, biotechnology and world news">
-<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
-<title>NEXORA NEWS — SHIMUL</title>
-</head>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a35"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>NEXORA NEWS — SHIMUL</title></head>
 <body>
-<header class="top"><div class="brand"><span class="logo">N</span><div><b>NEXORA NEWS</b><small>KNOW MORE. GO FURTHER.</small></div></div><button id="themeBtn" aria-label="Toggle theme">☼</button></header>
-<section class="hero"><div><p class="eyebrow">YOUR WORLD. YOUR NEXT OPPORTUNITY.</p><h1>শিক্ষা, স্কলারশিপ ও<br><em>নতুন আবিষ্কারের খবর</em></h1><p>বিশ্বের গুরুত্বপূর্ণ খবর এক জায়গায় — বাংলায় বুঝে নাও।</p></div><div class="heroMark">NX<br><span>360°</span></div></section>
-<main>
-<div class="search"><input id="search" placeholder="খবর, দেশ বা বিষয় খুঁজুন…"><button id="searchBtn">খুঁজুন</button></div>
-<nav id="tabs" class="tabs">
-<button class="active" data-cat="all">সব খবর</button><button data-cat="Scholarship">Scholarship</button><button data-cat="Study Abroad">Study Abroad</button><button data-cat="Biotechnology">Biotechnology</button><button data-cat="Discoveries">Discoveries</button><button data-cat="Education">Education</button><button data-cat="Jobs">Jobs</button><button data-cat="World">World</button><button data-cat="Bangladesh">বাংলাদেশ</button>
-</nav>
-<div class="sectionHead"><div><p class="eyebrow">LATEST UPDATES</p><h2 id="heading">আজকের খবর</h2></div><button id="refresh">↻ Refresh</button></div>
-<div id="status" class="status">খবর লোড হচ্ছে…</div><section id="news" class="news"></section>
-<section class="saved"><div class="sectionHead"><div><p class="eyebrow">YOUR READING LIST</p><h2>সেভ করা খবর</h2></div></div><div id="bookmarks" class="news"></div></section>
-</main>
-<footer><b>NEXORA NEWS</b><span>Made for curious minds · SHIMUL</span></footer>
-<script src="app.js"></script>
-</body></html>
+<header><div class="brand"><span class="mark">N</span><div><b>NEXORA NEWS</b><small>SHIMUL EDITION · KNOW MORE</small></div></div><button id="theme">☼</button></header>
+<section class="hero"><div><span class="kicker">SCHOLARSHIP · SCIENCE · WORLD</span><h1>তোমার পরবর্তী সুযোগ<br><em>শুরু হোক এখান থেকেই</em></h1><p>স্কলারশিপ, বিদেশে পড়াশোনা, Biotechnology ও বিশ্বের খবর।</p></div><div class="orbit">NX<br><small>360°</small></div></section>
+<main><div class="search"><input id="q" placeholder="খবর খুঁজুন…"><button id="go">Search</button></div>
+<nav id="tabs"><button class="sel" data-cat="all">সব খবর</button><button data-cat="Scholarship">Scholarship</button><button data-cat="Study Abroad">Study Abroad</button><button data-cat="Biotechnology">Biotechnology</button><button data-cat="Discoveries">Discoveries</button><button data-cat="Education">Education</button><button data-cat="Jobs">Jobs</button><button data-cat="World">World</button><button data-cat="Bangladesh">বাংলাদেশ</button></nav>
+<div class="heading"><div><small>FRESH FROM THE WORLD</small><h2 id="heading">সর্বশেষ খবর</h2></div><button id="refresh">↻ আবার লোড</button></div><p id="status">খবর লোড হচ্ছে…</p><section id="list" class="grid"></section>
+<div class="heading savedhead"><div><small>YOUR SAVED STORIES</small><h2>সেভ করা খবর</h2></div></div><section id="saved" class="grid"></section></main>
+<footer><b>NEXORA NEWS</b><span>Curiosity has no limits · SHIMUL</span></footer><script src="app.js"></script></body></html>
