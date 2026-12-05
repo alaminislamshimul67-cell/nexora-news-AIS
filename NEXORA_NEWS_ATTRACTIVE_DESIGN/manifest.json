@@ -1,0 +1,10 @@
+{
+  "name": "NEXORA NEWS — SHIMUL",
+  "short_name": "NEXORA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101a35",
+  "theme_color": "#101a35",
+  "description": "Scholarships, study abroad, biotechnology and world news",
+  "icons": []
+}
