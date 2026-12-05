@@ -1,13 +1,13 @@
-NEXORA NEWS — SHIMUL V2
+NEXORA NEWS — updated package
 
-IMPORTANT: This is a complete source package, not an already deployed website.
-To publish: extract every ZIP file into the ROOT of your GitHub repository (not inside a subfolder). Commit the files.
+Changes:
+- Slowed the top BREAKING ticker and the Bengali hero headlines strip.
+- Both headline strips loop smoothly and pause while hovered.
+- Added subtle entrance animation to news cards and a gentle hero-orbit pulse.
+- Added responsive styling, reduced-motion accessibility, manifest, and service worker files referenced by the page.
 
-Then:
-1. GitHub repository > Actions > enable workflows if prompted.
-2. Open Actions > Update NEXORA news > Run workflow > Run workflow.
-3. Wait for it to finish. It fetches Google News RSS and writes news.json.
-4. GitHub Pages must deploy from the repository root/main branch (or your existing Pages workflow).
-
-The scheduled GitHub Action refreshes news every 30 minutes. It needs GitHub Actions enabled and repository contents write permission.
-This package does NOT include push notifications while the app is closed, nor AI-generated Bangla summaries. Scholarship details/deadlines must be checked on official provider websites.
+Run:
+- Upload the contents of this ZIP to the same static hosting location.
+- Keep index.html, app.js, headlines.js, style.css, news.json, manifest.json, and sw.js in the same root folder.
+- fetch_news.py and .github/workflows/update-news.yml are included for GitHub Actions news updates.
+- Push to GitHub Pages or your existing static host; browser APIs need HTTPS for service worker/push features.

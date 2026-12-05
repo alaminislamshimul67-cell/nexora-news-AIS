@@ -1,84 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b3028">
-  <meta name="description" content="NEXORA NEWS — trusted news, clearly told.">
-  <title>NEXORA NEWS | Trusted News, Clearly Told</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a35"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>NEXORA NEWS — SHIMUL</title>
+<style>
+.hero-headlines{display:flex;align-items:center;gap:12px;margin-top:18px;max-width:760px;min-width:0;border:1px solid #ffffff35;background:#071d1b55;border-radius:10px;overflow:hidden}
+.hero-headlines-label{flex:0 0 auto;background:#d4a62a;color:#172d2a;padding:9px 12px;font-size:11px;font-weight:900;white-space:nowrap}
+.hero-headlines-window{overflow:hidden;min-width:0;flex:1}
+.hero-headlines-track{display:flex;gap:38px;width:max-content;white-space:nowrap;animation:heroheadlines 48s linear infinite;padding-left:100%}
+.hero-headlines-track span{font-size:14px;font-weight:700;color:#f7f1dc}
+.hero-headlines:hover .hero-headlines-track{animation-play-state:paused}
+@keyframes heroheadlines{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(max-width:580px){.hero-headlines{gap:0;margin-top:15px}.hero-headlines-label{font-size:9px;padding:9px 8px}.hero-headlines-track span{font-size:12px}}
+</style></head>
 <body>
-  <div class="topline"><div class="wrap topline-inner"><span>INDEPENDENT • INFORMATIVE • GLOBAL</span><span id="today"></span></div></div>
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="#"><span class="brand-mark">N</span><span>NEXORA<span class="brand-news">NEWS</span><small>TRUSTED NEWS, CLEARLY TOLD</small></span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-      <nav id="mainNav"><a class="active" href="#home">Home</a><a href="#latest">Latest</a><a href="#world">World</a><a href="#business">Business</a><a href="#technology">Technology</a><a href="#sports">Sports</a></nav>
-      <a class="subscribe" href="#newsletter">Stay Informed <span>↗</span></a>
-    </div>
-  </header>
-
-  <main id="home">
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <div class="eyebrow"><span></span> THE WORLD, IN FOCUS</div>
-        <h1>Understand the world.<br><em>Stay ahead.</em></h1>
-        <p>Clear reporting and meaningful perspectives on the stories shaping our world.</p>
-        <a class="gold-button" href="#latest">Explore latest stories <span>→</span></a>
-      </div>
-      <div class="hero-art" aria-label="Abstract editorial illustration">
-        <div class="orb orb-one"></div><div class="orb orb-two"></div>
-        <div class="hero-art-text"><span>THE BIG PICTURE</span><strong>NEWS<br>WITHOUT<br>THE NOISE.</strong><small>NEXORA EDITORIAL</small></div>
-        <div class="art-line"></div>
-      </div>
-    </section>
-
-    <section class="breaking-bar">
-      <div class="wrap breaking-inner"><div class="breaking-label"><i></i> BREAKING NEWS</div><div class="breaking-window"><div class="breaking-track" id="breakingTrack">
-        <span>Global leaders call for renewed cooperation on climate action</span><b>•</b><span>ঢাকায় নতুন নগর উন্নয়ন পরিকল্পনা নিয়ে আলোচনা</span><b>•</b><span>Technology firms announce major advances in clean energy</span>
-      </div></div></div>
-    </section>
-
-    <section class="section wrap" id="latest">
-      <div class="section-heading"><div><div class="eyebrow">WHAT MATTERS TODAY</div><h2>Latest <em>Stories</em></h2></div><a class="text-link" href="#all-stories">View all stories <span>→</span></a></div>
-      <div class="featured-grid">
-        <article class="feature-card reveal">
-          <div class="feature-visual visual-world"><span class="visual-tag">WORLD VIEW</span><div class="visual-sun"></div><div class="visual-caption">A changing<br>global landscape</div></div>
-          <div class="card-content"><div class="meta"><span class="category">WORLD</span><time>Today · 10:30 AM</time></div><h3>Global cooperation takes centre stage as leaders meet for key discussions</h3><p class="bn">গুরুত্বপূর্ণ আলোচনায় বিশ্বনেতাদের বৈশ্বিক সহযোগিতার ওপর গুরুত্বারোপ।</p><p class="summary">Diplomatic conversations are focusing on shared challenges, economic stability and long-term cooperation.</p><a href="#story" class="read-link">Read story <span>→</span></a></div>
-        </article>
-        <article class="feature-card reveal">
-          <div class="feature-visual visual-tech"><span class="visual-tag">INNOVATION</span><div class="tech-circles"></div><div class="visual-caption">Ideas shaping<br>tomorrow</div></div>
-          <div class="card-content"><div class="meta"><span class="category">TECHNOLOGY</span><time>Today · 09:45 AM</time></div><h3>New technology trends are reshaping how people work and communicate</h3><p class="bn">নতুন প্রযুক্তির ধারা মানুষের কাজ ও যোগাযোগের পদ্ধতি বদলে দিচ্ছে।</p><p class="summary">From smarter tools to digital services, innovation continues to influence everyday life.</p><a href="#story" class="read-link">Read story <span>→</span></a></div>
-        </article>
-        <article class="feature-card reveal">
-          <div class="feature-visual visual-business"><span class="visual-tag">MARKET WATCH</span><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="visual-caption">Markets in<br>motion</div></div>
-          <div class="card-content"><div class="meta"><span class="category">BUSINESS</span><time>Today · 08:20 AM</time></div><h3>Businesses look to sustainable growth amid changing market conditions</h3><p class="bn">পরিবর্তিত বাজার পরিস্থিতিতে টেকসই প্রবৃদ্ধির দিকে নজর দিচ্ছে ব্যবসাপ্রতিষ্ঠানগুলো।</p><p class="summary">Analysts say adaptability and responsible investment will remain important for businesses.</p><a href="#story" class="read-link">Read story <span>→</span></a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="brief-section" id="world"><div class="wrap brief-layout">
-      <div><div class="eyebrow">THE DAILY BRIEF</div><h2>More context.<br><em>Less noise.</em></h2><p>Explore the topics that matter, with concise summaries and clear explanations.</p></div>
-      <div class="brief-list" id="all-stories">
-        <article class="brief-item reveal"><span class="brief-number">01</span><div><span class="category">WORLD</span><h3>Communities and cities prepare for a more sustainable future</h3><p class="bn">টেকসই ভবিষ্যতের জন্য প্রস্তুতি নিচ্ছে বিভিন্ন শহর ও জনগোষ্ঠী।</p></div><span class="brief-arrow">↗</span></article>
-        <article class="brief-item reveal" id="business"><span class="brief-number">02</span><div><span class="category">BUSINESS</span><h3>Small businesses explore new opportunities in the digital economy</h3><p class="bn">ডিজিটাল অর্থনীতিতে নতুন সম্ভাবনা খুঁজছে ক্ষুদ্র ব্যবসাগুলো।</p></div><span class="brief-arrow">↗</span></article>
-        <article class="brief-item reveal" id="technology"><span class="brief-number">03</span><div><span class="category">TECHNOLOGY</span><h3>Researchers highlight the importance of responsible innovation</h3><p class="bn">দায়িত্বশীল উদ্ভাবনের গুরুত্ব তুলে ধরেছেন গবেষকেরা।</p></div><span class="brief-arrow">↗</span></article>
-        <article class="brief-item reveal" id="sports"><span class="brief-number">04</span><div><span class="category">SPORTS</span><h3>Young athletes inspire a new generation of sporting talent</h3><p class="bn">তরুণ ক্রীড়াবিদেরা নতুন প্রজন্মকে অনুপ্রাণিত করছেন।</p></div><span class="brief-arrow">↗</span></article>
-      </div>
-    </div></section>
-
-    <section class="newsletter wrap" id="newsletter"><div><div class="eyebrow">THE NEXORA LETTER</div><h2>Stay informed.<br><em>Stay thoughtful.</em></h2><p>A calmer way to keep up with the stories that matter.</p></div><form id="newsletterForm"><label for="email">Your email address</label><div class="email-row"><input id="email" type="email" placeholder="you@example.com" required><button type="submit">Subscribe ↗</button></div><small id="formMessage">No noise. Just the important stories.</small></form></section>
-  </main>
-
-  <footer><div class="wrap footer-main"><a class="brand footer-brand" href="#"><span class="brand-mark">N</span><span>NEXORA<span class="brand-news">NEWS</span><small>TRUSTED NEWS, CLEARLY TOLD</small></span></a><p>Independent perspective for a changing world.</p><div class="footer-links"><a href="#home">Home</a><a href="#latest">Latest</a><a href="#world">World</a><a href="#newsletter">Contact</a></div></div><div class="wrap copyright">© <span id="year"></span> NEXORA NEWS. All rights reserved. <span>Designed for clarity.</span></div></footer>
-
-  <div class="headline-ticker"><div class="ticker-label">ALL NEWS HEADLINES</div><div class="ticker-window"><div class="ticker-track" id="headlineTrack">
-    <span>Global leaders discuss shared priorities for the future</span><b>◆</b><span>নতুন শিক্ষাবর্ষ নিয়ে শিক্ষা সংশ্লিষ্টদের প্রস্তুতি</span><b>◆</b><span>Innovation continues to transform everyday life</span><b>◆</b><span>দেশের বিভিন্ন অঞ্চলে উন্নয়ন কার্যক্রম জোরদার</span><b>◆</b><span>Sports bring communities together around the world</span><b>◆</b>
-  </div></div></div>
-  <script src="script.js"></script>
-</body>
-</html>
+<header><div class="brand"><span class="mark">N</span><div><b>NEXORA NEWS</b><small>SHIMUL EDITION · KNOW MORE</small></div></div><button id="notifyBtn" type="button">🔔 নোটিফিকেশন চালু</button><button id="theme">☼</button></header>
+<div class="ticker"><span class="ticker-label">BREAKING</span><div class="ticker-window"><div id="tickerTrack" class="ticker-track"><span>NEXORA NEWS — সর্বশেষ খবর পেতে নোটিফিকেশন চালু করুন</span></div></div></div>
+<section class="hero"><div><span class="kicker">SCHOLARSHIP · SCIENCE · WORLD</span><h1>তোমার পরবর্তী সুযোগ<br><em>শুরু হোক এখান থেকেই</em></h1><div class="hero-headlines"><span class="hero-headlines-label">সব খবরের শিরোনাম</span><div class="hero-headlines-window"><div id="heroHeadlinesTrack" class="hero-headlines-track"><span>খবরের শিরোনাম লোড হচ্ছে…</span></div></div></div></div><div class="orbit">NX<br><small>360°</small></div></section>
+<main><div class="search"><input id="q" placeholder="খবর খুঁজুন…"><button id="go">Search</button></div>
+<nav id="tabs"><button class="sel" data-cat="all">সব খবর</button><button data-cat="Scholarship">Scholarship</button><button data-cat="Study Abroad">Study Abroad</button><button data-cat="Biotechnology">Biotechnology</button><button data-cat="Discoveries">Discoveries</button><button data-cat="Education">Education</button><button data-cat="Jobs">Jobs</button><button data-cat="World">World</button><button data-cat="Bangladesh">বাংলাদেশ</button></nav>
+<div class="heading"><div><small>FRESH FROM THE WORLD</small><h2 id="heading">সর্বশেষ খবর</h2></div><button id="refresh">↻ আবার লোড</button></div><p id="status">খবর লোড হচ্ছে…</p><section id="list" class="grid"></section>
+<div class="heading savedhead"><div><small>YOUR SAVED STORIES</small><h2>সেভ করা খবর</h2></div></div><section id="saved" class="grid"></section></main>
+<footer><b>NEXORA NEWS</b><span>Curiosity has no limits · SHIMUL</span></footer>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script src="app.js"></script><script src="headlines.js"></script></body></html>

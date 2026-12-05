@@ -44,7 +44,9 @@ async function load(){
 }
 function updateTicker(){
  const titles=stories.slice(0,18).map(x=>`<span>◆ ${esc(x.title)}</span>`);
- $("#tickerTrack").innerHTML=titles.length?titles.concat(titles).join(""):"<span>এই মুহূর্তে নতুন শিরোনাম পাওয়া যায়নি</span>";
+ const track=$("#tickerTrack");
+ track.innerHTML=titles.length?titles.concat(titles).join(""):"<span>এই মুহূর্তে নতুন শিরোনাম পাওয়া যায়নি</span>";
+ track.style.animationDuration=`${Math.max(32, track.scrollWidth/2/28)}s`;
 }
 async function translateToBangla(title){
  const key=String(title||"").trim();if(!key)return "";
