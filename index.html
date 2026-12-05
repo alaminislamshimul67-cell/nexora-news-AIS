@@ -1,10 +1,25 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a35"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>NEXORA NEWS — SHIMUL</title></head>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a35"><meta name="description" content="NEXORA NEWS — Scholarships, study abroad, biotechnology and world news">
+<link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./style.css">
+<title>NEXORA NEWS — SHIMUL</title>
+</head>
 <body>
-<header><div class="brand"><span class="mark">N</span><div><b>NEXORA NEWS</b><small>SHIMUL EDITION · KNOW MORE</small></div></div><button id="theme">☼</button></header>
-<section class="hero"><div><span class="kicker">SCHOLARSHIP · SCIENCE · WORLD</span><h1>তোমার পরবর্তী সুযোগ<br><em>শুরু হোক এখান থেকেই</em></h1><p>স্কলারশিপ, বিদেশে পড়াশোনা, Biotechnology ও বিশ্বের খবর।</p></div><div class="orbit">NX<br><small>360°</small></div></section>
-<main><div class="search"><input id="q" placeholder="খবর খুঁজুন…"><button id="go">Search</button></div>
-<nav id="tabs"><button class="sel" data-cat="all">সব খবর</button><button data-cat="Scholarship">Scholarship</button><button data-cat="Study Abroad">Study Abroad</button><button data-cat="Biotechnology">Biotechnology</button><button data-cat="Discoveries">Discoveries</button><button data-cat="Education">Education</button><button data-cat="Jobs">Jobs</button><button data-cat="World">World</button><button data-cat="Bangladesh">বাংলাদেশ</button></nav>
-<div class="heading"><div><small>FRESH FROM THE WORLD</small><h2 id="heading">সর্বশেষ খবর</h2></div><button id="refresh">↻ আবার লোড</button></div><p id="status">খবর লোড হচ্ছে…</p><section id="list" class="grid"></section>
-<div class="heading savedhead"><div><small>YOUR SAVED STORIES</small><h2>সেভ করা খবর</h2></div></div><section id="saved" class="grid"></section></main>
-<footer><b>NEXORA NEWS</b><span>Curiosity has no limits · SHIMUL</span></footer><script src="app.js"></script></body></html>
+<header class="topbar"><a class="brand" href="./"><span class="brand-icon">N</span><span><b>NEXORA NEWS</b><small>SHIMUL EDITION</small></span></a><button id="themeBtn" class="icon-btn" aria-label="Change theme">☼</button></header>
+<section class="hero"><div class="hero-copy"><span class="eyebrow">SCHOLARSHIP · SCIENCE · WORLD</span><h1>তোমার পরবর্তী সুযোগ<br><em>শুরু হোক এখান থেকেই</em></h1><p>স্কলারশিপ, বিদেশে পড়াশোনা, Biotechnology ও বিশ্বের গুরুত্বপূর্ণ খবর।</p></div><div class="hero-stamp">NX<span>360°</span></div></section>
+<main>
+  <div class="searchbar"><input id="searchInput" type="search" placeholder="খবর, বিষয় বা দেশ খুঁজুন…"><button id="searchBtn">খুঁজুন</button></div>
+  <nav id="categoryTabs" class="tabs" aria-label="News categories">
+    <button class="active" data-category="all">সব খবর</button><button data-category="Scholarship">Scholarship</button><button data-category="Study Abroad">Study Abroad</button><button data-category="Biotechnology">Biotechnology</button><button data-category="Discoveries">Discoveries</button><button data-category="Education">Education</button><button data-category="Jobs">Jobs</button><button data-category="World">World</button><button data-category="Bangladesh">বাংলাদেশ</button>
+  </nav>
+  <div class="section-heading"><div><span class="eyebrow">LATEST UPDATES</span><h2 id="sectionTitle">সর্বশেষ খবর</h2></div><button id="refreshBtn" class="refresh-btn">↻ Refresh</button></div>
+  <p id="status" class="status" aria-live="polite">খবর লোড হচ্ছে…</p>
+  <section id="newsGrid" class="news-grid"></section>
+  <div class="section-heading saved-heading"><div><span class="eyebrow">YOUR READING LIST</span><h2>সেভ করা খবর</h2></div></div>
+  <section id="savedGrid" class="news-grid"></section>
+</main>
+<footer><b>NEXORA NEWS</b><span>Curiosity has no limits · SHIMUL</span></footer>
+<script src="./app.js"></script>
+</body></html>

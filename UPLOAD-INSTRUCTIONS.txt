@@ -1,0 +1,14 @@
+NEXORA NEWS — FINAL UPLOAD
+
+PLEASE READ: Do NOT upload this ZIP file itself to GitHub and expect GitHub to extract it.
+1. Download this ZIP to your computer.
+2. In Windows, right-click the ZIP > Extract All.
+3. Open the extracted folder. You should see index.html, app.js, style.css, fetch_news.py, news.json, manifest.json, sw.js, and a .github folder.
+4. Open your GitHub repository nexora-news-AIS > Code > Add file > Upload files.
+5. Drag ALL extracted files and folders into the upload area. Make sure index.html is at the repository root, NOT inside an extra folder.
+6. Commit changes to main.
+7. Go to Actions. A workflow named "Update NEXORA news" should appear and start after the fetch_news.py/workflow files are committed. If not, click it and choose Run workflow.
+8. Wait for a green check. Then open your GitHub Pages website and refresh.
+
+This version fetches RSS headlines through a GitHub Actions Python job and writes news.json. It refreshes twice an hour. The website reads news.json directly.
+Limitations: no push notifications when the app is closed; no AI-generated Bangla summaries. Scholarship eligibility and deadlines must be verified on official scholarship websites.
