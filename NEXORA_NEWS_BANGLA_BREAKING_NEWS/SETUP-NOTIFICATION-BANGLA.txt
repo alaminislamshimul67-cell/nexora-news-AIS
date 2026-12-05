@@ -1,0 +1,29 @@
+NEXORA NEWS — TICKER + PUSH NOTIFICATION SETUP
+
+এই ZIP-এ ডান দিক থেকে বাম দিকে চলা headline ticker এবং OneSignal push notification-এর প্রস্তুত কোড আছে।
+
+গুরুত্বপূর্ণ: Push notification এখনই সক্রিয় নয়। OneSignal account তৈরি করে App ID ও REST API Key যোগ করতে হবে। এগুলো ছাড়া ফোনে push যাবে না।
+
+১) OneSignal account খুলে Web Push app তৈরি করুন।
+২) Site URL দিন: https://alaminislamshimul67-cell.github.io/nexora-news-AIS/
+৩) OneSignal-এর App ID কপি করে app.js ফাইলে ONESIGNAL_APP_ID = "..." জায়গায় বসান।
+৪) OneSignal-এ GitHub Pages-এর subdirectory hosting-এর জন্য worker path/scope সঠিকভাবে সেট করতে হতে পারে। এই ZIP-এ OneSignalSDKWorker.js এবং OneSignalSDKUpdaterWorker.js রাখা আছে।
+৫) GitHub repository → Settings → Secrets and variables → Actions → New repository secret:
+   Name: ONESIGNAL_APP_ID
+   Value: তোমার OneSignal App ID
+   আরেকটি secret:
+   Name: ONESIGNAL_REST_API_KEY
+   Value: OneSignal REST API Key
+   REST API Key কখনো app.js বা public ফাইলে দেবে না।
+৬) সব ফাইল ZIP থেকে Extract করে repository-র root-এ upload/replace করো। .github/workflows/update-news.yml-ও root-এর .github/workflows/ এর মধ্যে থাকতে হবে।
+৭) Actions tab থেকে “Update NEXORA news and send notifications” workflow একবার Run workflow করো।
+৮) সাইট HTTPS-এ খোলো, 🔔 নোটিফিকেশন চালু চাপো, browser permission Allow করো। Android Chrome-এ site-টি Home Screen-এ install করা যায়।
+
+কী হবে:
+- Headline ticker-এ খবর ডান থেকে বামে চলবে।
+- GitHub Actions প্রতি ৩০ মিনিটে খবর আনবে।
+- নতুন পাওয়া খবরের জন্য OneSignal-এর subscribed users-কে push পাঠানোর চেষ্টা করবে।
+- ফোনে notification পেতে browser permission এবং OneSignal subscription লাগবে।
+- GitHub Actions workflow সফল না হলে বা secrets ভুল হলে push যাবে না।
+
+সতর্কতা: GitHub Pages static hosting নিজে থেকে push পাঠাতে পারে না; OneSignal এবং GitHub Actions secrets আবশ্যক।
