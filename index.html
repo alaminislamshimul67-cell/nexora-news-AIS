@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a35"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>NEXORA NEWS — SHIMUL</title>
-<style>
-.hero-headlines{display:flex;align-items:center;gap:12px;margin-top:18px;max-width:760px;min-width:0;border:1px solid #ffffff35;background:#071d1b55;border-radius:10px;overflow:hidden}
-.hero-headlines-label{flex:0 0 auto;background:#d4a62a;color:#172d2a;padding:9px 12px;font-size:11px;font-weight:900;white-space:nowrap}
-.hero-headlines-window{overflow:hidden;min-width:0;flex:1}
-.hero-headlines-track{display:flex;gap:38px;width:max-content;white-space:nowrap;animation:heroheadlines 48s linear infinite;padding-left:100%}
-.hero-headlines-track span{font-size:14px;font-weight:700;color:#f7f1dc}
-.hero-headlines:hover .hero-headlines-track{animation-play-state:paused}
-@keyframes heroheadlines{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-@media(max-width:580px){.hero-headlines{gap:0;margin-top:15px}.hero-headlines-label{font-size:9px;padding:9px 8px}.hero-headlines-track span{font-size:12px}}
-</style></head>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073b32"><meta name="description" content="NEXORA NEWS — বিশ্ব, বাংলাদেশ, শিক্ষা ও প্রযুক্তির খবর">
+<title>NEXORA NEWS | All News, One Place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header><div class="brand"><span class="mark">N</span><div><b>NEXORA NEWS</b><small>SHIMUL EDITION · KNOW MORE</small></div></div><button id="notifyBtn" type="button">🔔 নোটিফিকেশন চালু</button><button id="theme">☼</button></header>
-<div class="ticker"><span class="ticker-label">BREAKING</span><div class="ticker-window"><div id="tickerTrack" class="ticker-track"><span>NEXORA NEWS — সর্বশেষ খবর পেতে নোটিফিকেশন চালু করুন</span></div></div></div>
-<section class="hero"><div><span class="kicker">SCHOLARSHIP · SCIENCE · WORLD</span><h1>তোমার পরবর্তী সুযোগ<br><em>শুরু হোক এখান থেকেই</em></h1><div class="hero-headlines"><span class="hero-headlines-label">সব খবরের শিরোনাম</span><div class="hero-headlines-window"><div id="heroHeadlinesTrack" class="hero-headlines-track"><span>খবরের শিরোনাম লোড হচ্ছে…</span></div></div></div></div><div class="orbit">NX<br><small>360°</small></div></section>
-<main><div class="search"><input id="q" placeholder="খবর খুঁজুন…"><button id="go">Search</button></div>
-<nav id="tabs"><button class="sel" data-cat="all">সব খবর</button><button data-cat="Scholarship">Scholarship</button><button data-cat="Study Abroad">Study Abroad</button><button data-cat="Biotechnology">Biotechnology</button><button data-cat="Discoveries">Discoveries</button><button data-cat="Education">Education</button><button data-cat="Jobs">Jobs</button><button data-cat="World">World</button><button data-cat="Bangladesh">বাংলাদেশ</button></nav>
-<div class="heading"><div><small>FRESH FROM THE WORLD</small><h2 id="heading">সর্বশেষ খবর</h2></div><button id="refresh">↻ আবার লোড</button></div><p id="status">খবর লোড হচ্ছে…</p><section id="list" class="grid"></section>
-<div class="heading savedhead"><div><small>YOUR SAVED STORIES</small><h2>সেভ করা খবর</h2></div></div><section id="saved" class="grid"></section></main>
-<footer><b>NEXORA NEWS</b><span>Curiosity has no limits · SHIMUL</span></footer>
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script src="app.js"></script><script src="headlines.js"></script></body></html>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar"><a class="brand" href="#home"><span class="brand-mark">N</span><span><b>NEXORA</b><small>NEWS • KNOW MORE</small></span></a><nav><a href="#home">হোম</a><a href="#bangladesh">বাংলাদেশ</a><a href="#latest">সর্বশেষ</a><a href="#topics">বিষয়ভিত্তিক</a></nav><div class="top-actions"><button id="themeBtn" class="icon-btn" aria-label="থিম বদলান">☾</button><button id="refreshBtn" class="refresh-btn">↻ <span>আপডেট</span></button></div></header>
+<main id="home">
+<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> THE WORLD, IN CONTEXT</span><h1>খবর জানুন।<br><em>বিশ্বকে বুঝুন।</em></h1><p>বাংলাদেশ থেকে বিশ্ব—গুরুত্বপূর্ণ খবর, সহজ ভাষায় এবং এক জায়গায়।</p><div class="hero-stats"><div><b>২৪/৭</b><small>নিউজ আপডেট</small></div><div><b>বাংলা</b><small>সহজ ব্যাখ্যা</small></div><div><b>এক জায়গায়</b><small>সব খবর</small></div></div></div><div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="globe">🌐</div><div class="floating-card card-a"><span>LIVE UPDATE</span><b>বিশ্বজুড়ে কী ঘটছে?</b></div><div class="floating-card card-b"><span>বাংলাদেশ</span><b>দেশের খবর, বিস্তারিত</b></div></div></section>
+<div class="breaking"><span class="breaking-label">● ব্রেকিং নিউজ</span><div class="ticker-window"><div id="breakingTrack" class="ticker-track"><span>সর্বশেষ খবর লোড হচ্ছে…</span></div></div></div>
+<section id="bangladesh" class="section bangla-section"><div class="section-heading"><div><span class="eyebrow">দেশের প্রতিটি খবর</span><h2>বাংলাদেশ <em>সংবাদ</em></h2><p>বাংলাদেশের খবর বাংলায়—শিরোনামের সঙ্গে বিস্তারিত সারাংশ।</p></div><span class="section-tag">BANGLADESH DESK</span></div><div class="bd-intro"><div class="bd-flag"><span></span></div><div><b>বাংলাদেশের সর্বশেষ আপডেট</b><p>রাজনীতি, অর্থনীতি, শিক্ষা, প্রযুক্তি, আবহাওয়া, খেলাধুলা ও দেশের নানা প্রান্তের সংবাদ।</p></div></div><div id="bdNews" class="news-grid"><div class="loading-card">বাংলাদেশের খবর লোড হচ্ছে…</div></div></section>
+<section id="latest" class="section"><div class="section-heading"><div><span class="eyebrow">STAY INFORMED</span><h2>সর্বশেষ <em>সংবাদ</em></h2><p>বিশ্ব ও দেশের গুরুত্বপূর্ণ আপডেট।</p></div><span class="live-pill"><i></i> LIVE FEED</span></div><div class="filters" id="topics"><button class="filter active" data-feed="all">সব খবর</button><button class="filter" data-feed="world">বিশ্ব</button><button class="filter" data-feed="education">শিক্ষা</button><button class="filter" data-feed="science">বিজ্ঞান ও প্রযুক্তি</button><button class="filter" data-feed="jobs">চাকরি</button><button class="filter" data-feed="scholarship">স্কলারশিপ</button></div><div id="newsGrid" class="news-grid"><div class="loading-card">খবর লোড হচ্ছে…</div></div></section>
+<section class="headline-strip"><span>ALL NEWS HEADLINES</span><div class="ticker-window"><div id="headlineTrack" class="ticker-track slow"><span>সব গুরুত্বপূর্ণ শিরোনাম এক নজরে</span></div></div></section>
+</main><footer><a class="brand" href="#home"><span class="brand-mark">N</span><span><b>NEXORA</b><small>NEWS • KNOW MORE</small></span></a><p>বিশ্বস্ত সূত্রের খবর, সহজভাবে জানার জন্য।</p><small>© 2026 NEXORA NEWS</small></footer>
+<div id="toast" class="toast" role="status"></div><script src="app.js"></script>
+</body></html>

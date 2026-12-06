@@ -1,13 +1,22 @@
-NEXORA NEWS — updated package
+NEXORA NEWS — Website refresh package
 
-Changes:
-- Slowed the top BREAKING ticker and the Bengali hero headlines strip.
-- Both headline strips loop smoothly and pause while hovered.
-- Added subtle entrance animation to news cards and a gentle hero-orbit pulse.
-- Added responsive styling, reduced-motion accessibility, manifest, and service worker files referenced by the page.
+Files:
+- index.html
+- style.css
+- app.js
 
-Run:
-- Upload the contents of this ZIP to the same static hosting location.
-- Keep index.html, app.js, headlines.js, style.css, news.json, manifest.json, and sw.js in the same root folder.
-- fetch_news.py and .github/workflows/update-news.yml are included for GitHub Actions news updates.
-- Push to GitHub Pages or your existing static host; browser APIs need HTTPS for service worker/push features.
+How to use:
+1. Extract this ZIP.
+2. Open the repository for your existing NEXORA NEWS website.
+3. Replace the matching index.html, style.css and app.js with these files.
+4. Commit the changes to the GitHub Pages branch.
+
+Features:
+- Refreshed responsive emerald/ivory/gold design.
+- Bangladesh news desk using the Bengali Google News RSS feed.
+- Separate latest-news category filters.
+- Animated news cards, floating hero artwork, ticker motion and theme transition.
+- Breaking and all-headlines tickers.
+- Refresh button and automatic refresh every 10 minutes.
+
+News feeds are fetched through rss2json.com. Availability depends on that public service and the source RSS feeds. Headlines and summaries come from feed publishers; open the source link for full reporting. This static package does not contain sample/fabricated stories.
