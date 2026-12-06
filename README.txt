@@ -1,22 +1,28 @@
-NEXORA NEWS — Website refresh package
+NEXORA NEWS — GREEN EARTH EDITION
 
-Files:
+ফাইল:
 - index.html
 - style.css
 - app.js
+- manifest.json
+- sw.js
 
-How to use:
-1. Extract this ZIP.
-2. Open the repository for your existing NEXORA NEWS website.
-3. Replace the matching index.html, style.css and app.js with these files.
-4. Commit the changes to the GitHub Pages branch.
+বৈশিষ্ট্য:
+1) BREAKING NEWS ticker: বাংলাদেশ + চাকরি/শিক্ষা/স্কলারশিপ/আবিষ্কার ফিডের সাম্প্রতিক শিরোনাম।
+2) বাংলাদেশের সব খবর: বাংলা Google News RSS ফিড; বিভাগভিত্তিক ফিল্টার।
+3) Career & Discovery: চাকরি, শিক্ষা, স্কলারশিপ ও আবিষ্কার; বাংলা অনুবাদ + মূল English headline।
+4) ঘূর্ণায়মান পৃথিবী, দিন-রাতের ছায়া, সূর্য-চাঁদের ভিজ্যুয়াল।
+5) মোবাইল/ল্যাপটপ responsive, light/dark theme, ১০ মিনিট পরপর refresh।
 
-Features:
-- Refreshed responsive emerald/ivory/gold design.
-- Bangladesh news desk using the Bengali Google News RSS feed.
-- Separate latest-news category filters.
-- Animated news cards, floating hero artwork, ticker motion and theme transition.
-- Breaking and all-headlines tickers.
-- Refresh button and automatic refresh every 10 minutes.
+গুরুত্বপূর্ণ সীমাবদ্ধতা:
+- RSS feed এবং public proxy-র উপর নির্ভরশীল; কোনো feed/proxy বন্ধ বা CORS সীমাবদ্ধ হলে খবর লোড নাও হতে পারে।
+- BREAKING NEWS-এ ফিডে পাওয়া সাম্প্রতিক শিরোনাম দেখায়; এটি সব ওয়েবসাইটের প্রতিটি খবরের নিশ্চয়তা দেয় না।
+- বাংলাদেশ ডেস্কে ফিডের বাংলা শিরোনাম/বর্ণনা দেখায়। দ্বিতীয় ডেস্কে English headline-এর বাংলা অনুবাদ চেষ্টা করে; অনুবাদ সেবা না চললে English-ই থাকবে।
+- এটি শুধু static website; server-side push notification বা guaranteed background updates নেই।
+- ZIP-টি তৈরি করা হয়েছে নতুন green design হিসেবে। এটি নিজে থেকে live GitHub Pages সাইটে deploy হয় না।
 
-News feeds are fetched through rss2json.com. Availability depends on that public service and the source RSS feeds. Headlines and summaries come from feed publishers; open the source link for full reporting. This static package does not contain sample/fabricated stories.
+GitHub Pages:
+1. ZIP extract করুন।
+2. Repository-র পুরোনো ফাইলগুলোর backup রাখুন।
+3. ZIP-এর ভেতরের ফাইলগুলো repository root-এ upload/replace করুন।
+4. Commit changes করুন, তারপর Pages deploy শেষ হলে সাইট refresh করুন।

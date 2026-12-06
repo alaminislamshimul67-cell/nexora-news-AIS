@@ -1,9 +1,1 @@
-{
-  "name": "NEXORA NEWS — SHIMUL",
-  "short_name": "NEXORA NEWS",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#081321",
-  "theme_color": "#101a35",
-  "lang": "bn"
-}
+{"name":"NEXORA NEWS","short_name":"NEXORA","start_url":"./","display":"standalone","background_color":"#061b16","theme_color":"#0b3d2e","icons":[]}
