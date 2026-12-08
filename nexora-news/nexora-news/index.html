@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>NEXORA NEWS – SHIMUL</title>
+  <meta name="description" content="NEXORA NEWS – live world, Bangladesh, technology, science, business and health headlines from trusted sources.">
+  <meta name="theme-color" content="#050b1f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="" width="36" height="36">
+      <div class="brand-text"><b>NEXORA</b><span>NEWS</span></div>
+    </div>
+    <div class="actions">
+      <button id="refreshBtn" class="icon-btn" aria-label="Refresh news" title="Refresh">
+        <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>
+      </button>
+      <button id="bellBtn" class="icon-btn" aria-label="Breaking news alerts" title="Breaking news alerts">
+        <svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20a2 2 0 0 0 4 0"/></svg>
+        <i class="dot" id="bellDot" hidden></i>
+      </button>
+      <button id="menuBtn" class="icon-btn" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="breaking" class="breaking" hidden>
+    <span class="tag">BREAKING</span>
+    <a id="breakingLink" href="#" target="_blank" rel="noopener"></a>
+  </div>
+
+  <section class="controls">
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search headlines, sources, topics…" autocomplete="off" enterkeyhint="search">
+      <button id="clearSearch" type="button" aria-label="Clear search" hidden>✕</button>
+    </label>
+    <nav id="chips" class="chips" aria-label="Categories"></nav>
+    <div class="filters">
+      <select id="sourceSel" aria-label="Filter by source"><option value="">All sources</option></select>
+      <select id="rangeSel" aria-label="Filter by time">
+        <option value="all">Any time</option>
+        <option value="6">Last 6 hours</option>
+        <option value="24">Last 24 hours</option>
+        <option value="72">Last 3 days</option>
+      </select>
+      <button id="savedBtn" class="pill" aria-pressed="false">★ Saved <span id="savedCount">0</span></button>
+    </div>
+    <div id="status" class="status" role="status"></div>
+  </section>
+
+  <main id="feed" class="feed" aria-live="polite"></main>
+  <div class="more"><button id="moreBtn" class="primary" hidden>Load more stories</button></div>
+
+  <footer class="footer">
+    <div class="shimul">SHIMUL</div>
+    <p>NEXORA NEWS · Free · Headlines link to the original publishers</p>
+  </footer>
+
+  <dialog id="settings">
+    <form method="dialog" class="sheet">
+      <header><h2>Settings</h2><button class="icon-btn" value="close" aria-label="Close">✕</button></header>
+
+      <section>
+        <h3>Breaking news alerts</h3>
+        <p class="muted" id="pushInfo">Get push alerts even when the app is closed.</p>
+        <div class="row">
+          <button type="button" id="pushToggle" class="primary">Enable alerts</button>
+          <button type="button" id="testBtn" class="ghost">Send test alert</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>Install app</h3>
+        <p class="muted">Add NEXORA NEWS to your Android home screen or Windows desktop.</p>
+        <button type="button" id="installBtn" class="primary">Install NEXORA NEWS</button>
+      </section>
+
+      <section>
+        <h3>Updates</h3>
+        <p class="muted" id="updateInfo"></p>
+        <div class="row">
+          <button type="button" id="refreshBtn2" class="ghost">Check for news now</button>
+          <button type="button" id="clearBtn" class="ghost">Clear saved stories</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>Sources</h3>
+        <ul id="sourceList" class="sources"></ul>
+      </section>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

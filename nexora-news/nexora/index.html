@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3d2e">
+<title>NEXORA NEWS — বিশ্ব ও বাংলাদেশের খবর</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- TV style top bar -->
+<div class="tvbar" aria-label="Breaking headline">
+  <div class="tv-tag"><span class="pulse"></span>BREAKING</div>
+  <div class="tv-headline" id="tvHeadline"><span>সর্বশেষ খবর খোঁজা হচ্ছে…</span></div>
+  <div class="tv-clock" id="clock">--:--</div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><span class="logo-n">N</span>EXORA <b>NEWS</b><small>WORLD • BANGLADESH • FUTURE</small></a>
+  <nav>
+    <a href="#latest">সর্বশেষ</a>
+    <a href="#bangladesh">বাংলাদেশ</a>
+    <a href="#career">চাকরি • শিক্ষা</a>
+  </nav>
+  <span class="live-pill">লাইভ আপডেট <i></i></span>
+</header>
+
+<main id="top">
+<section class="hero" id="latest">
+  <div class="stars" id="stars"></div>
+  <div class="hero-text">
+    <p class="eyebrow">LIVE NEWS NETWORK</p>
+    <h1>বিশ্বকে জানুন, <em>সবার আগে।</em></h1>
+    <p class="sub">বাংলাদেশ থেকে বিশ্ব—বিশ্বস্ত সংবাদ, শিক্ষা, চাকরি, স্কলারশিপ ও নতুন আবিষ্কারের আপডেট এক জায়গায়।</p>
+    <div class="chips"><span>● LIVE FEED</span><span>বাংলা + English</span><span>২৪/৭ আপডেট</span></div>
+  </div>
+  <div class="earth-wrap">
+    <div class="earth"><div class="clouds"></div><div class="shade"></div></div>
+    <div class="orbit"><span></span></div>
+    <p class="cap">EARTH • DAY / NIGHT CYCLE</p>
+  </div>
+</section>
+
+<!-- second headline: breaking card -->
+<section class="breaking" aria-live="polite">
+  <div class="b-label">BREAKING NEWS</div>
+  <div class="b-body">
+    <a id="breakText" href="#" target="_blank" rel="noopener">সর্বশেষ খবর খোঁজা হচ্ছে…</a>
+    <div class="b-dots" id="bDots"></div>
+  </div>
+</section>
+
+<section class="b-details" id="bDetails" aria-label="Breaking news details"></section>
+
+<section class="desk" id="bangladesh">
+  <div class="desk-head reveal">
+    <span class="num">01</span>
+    <div><p class="eyebrow">BANGLADESH DESK</p><h2>বাংলাদেশের সব খবর</h2>
+    <p>দেশের রাজনীতি, অর্থনীতি, শিক্ষা, খেলাধুলা, প্রযুক্তি, পরিবেশসহ সব বিষয়ের খবর—বাংলায় বিস্তারিত পড়ুন।</p></div>
+  </div>
+  <div class="toolbar reveal">
+    <div class="tabs" data-target="bd">
+      <button class="on" data-f="all">সব খবর</button><button data-f="রাজনীতি">রাজনীতি</button>
+      <button data-f="অর্থনীতি">অর্থনীতি</button><button data-f="শিক্ষা">শিক্ষা</button>
+      <button data-f="খেলাধুলা">খেলাধুলা</button><button data-f="প্রযুক্তি">প্রযুক্তি</button>
+      <button data-f="বিশ্ব">বিশ্ব</button>
+    </div>
+    <button class="refresh" id="refresh">↻ আপডেট</button>
+  </div>
+  <div class="grid" id="bd"><p class="loading">বাংলাদেশের খবর লোড হচ্ছে…</p></div>
+</section>
+
+<section class="desk alt" id="career">
+  <div class="desk-head reveal">
+    <span class="num">02</span>
+    <div><p class="eyebrow">CAREER &amp; DISCOVERY DESK</p><h2>চাকরি • শিক্ষা • স্কলারশিপ • আবিষ্কার</h2>
+    <p>প্রতিটি শিরোনাম বাংলা ও English—মূল প্রতিবেদন খুলে বিস্তারিত পড়ুন।</p></div>
+  </div>
+  <div class="toolbar reveal">
+    <div class="tabs" data-target="cd">
+      <button class="on" data-f="all">সব</button><button data-f="job">চাকরি / Jobs</button>
+      <button data-f="edu">শিক্ষা / Education</button><button data-f="sch">স্কলারশিপ / Scholarships</button>
+      <button data-f="sci">আবিষ্কার / Discoveries</button>
+    </div>
+  </div>
+  <div class="grid" id="cd"><p class="loading">চাকরি, শিক্ষা ও আবিষ্কারের খবর লোড হচ্ছে…</p></div>
+</section>
+</main>
+
+<!-- TV style bottom crawl -->
+<div class="crawl"><div class="crawl-tag">NEXORA LIVE</div><div class="crawl-track"><div id="crawl"></div></div></div>
+
+<footer>
+  <div class="logo"><span class="logo-n">N</span>EXORA <b>NEWS</b></div>
+  <p>সংবাদগুলো সংশ্লিষ্ট প্রকাশকের RSS/ওয়েব ফিড থেকে আসে। বিস্তারিত পড়তে প্রতিটি প্রতিবেদনের মূল লিংকে যান।</p>
+  <p class="copy">© 2026 NEXORA NEWS • Independent news reader</p>
+</footer>
+<script src="assets/script.js"></script>
+</body>
+</html>
